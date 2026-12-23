@@ -1,4 +1,4 @@
-**Demo video:** _URL not yet added_
+**[▶ Download the demo video (2:57, narrated, MP4)](docs/demo.mp4?raw=true)**
 
 # Three Seats
 

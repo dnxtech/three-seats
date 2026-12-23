@@ -35,7 +35,9 @@ fn fixture() -> Fixture {
         Address::generate(&env),
         Address::generate(&env),
     ];
-    let board = client.open(
+    let board = 41;
+    client.open(
+        &board,
         &labels(&env, GROUPS),
         &labels(&env, SLOTS),
         &Vec::from_array(&env, holders.clone()),
@@ -206,11 +208,12 @@ fn a_board_needs_three_different_groups_slots_and_holders() {
     let duplicate = Err(Ok(Error::Duplicate.into()));
     assert_eq!(
         f.client
-            .try_open(&labels(env, GROUPS), &labels(env, SLOTS), &same),
+            .try_open(&1, &labels(env, GROUPS), &labels(env, SLOTS), &same),
         duplicate
     );
     assert_eq!(
         f.client.try_open(
+            &1,
             &labels(env, GROUPS),
             &labels(env, ["18:00", "18:00", "21:00"]),
             &holders
@@ -219,6 +222,7 @@ fn a_board_needs_three_different_groups_slots_and_holders() {
     );
     assert_eq!(
         f.client.try_open(
+            &1,
             &labels(env, ["Brass", "", "Strings"]),
             &labels(env, SLOTS),
             &holders
@@ -227,6 +231,7 @@ fn a_board_needs_three_different_groups_slots_and_holders() {
     );
     assert_eq!(
         f.client.try_open(
+            &1,
             &vec![env, String::from_str(env, "Brass")],
             &labels(env, SLOTS),
             &holders
@@ -234,4 +239,20 @@ fn a_board_needs_three_different_groups_slots_and_holders() {
         Err(Ok(Error::NeedThree.into()))
     );
     assert_eq!(f.client.try_board(&99), Err(Ok(Error::UnknownBoard.into())));
+}
+
+#[test]
+fn a_board_number_cannot_be_reused() {
+    let f = fixture();
+    let env = &f.env;
+    let holders = Vec::from_array(env, f.holders.clone());
+    let again = f.client.try_open(
+        &f.board,
+        &labels(env, ["Harps", "Drums", "Flutes"]),
+        &labels(env, SLOTS),
+        &holders,
+    );
+    assert_eq!(again, Err(Ok(Error::BoardTaken.into())));
+    let first = f.client.board(&f.board).bookings.get_unchecked(0);
+    assert_eq!(first.group, String::from_str(env, GROUPS[0]));
 }

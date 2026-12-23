@@ -18,6 +18,7 @@ export function explain(error: unknown): string {
     "#4": "There is no such board.",
     "#5": "These bookings were exchanged already; the approvals are out of date.",
     "#6": "Every group must take one of the other two booked slots.",
+    "#7": "That board number is taken. Please try booking again.",
   };
   const code = /Error\(Contract, (#\d+)\)/.exec(message)?.[1];
   if (code && contract[code]) return contract[code];

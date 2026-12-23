@@ -48,12 +48,12 @@ pub enum Error {
     StaleRound = 5,
     /// Each group must take one of the other two booked slots, each slot once.
     NotAnExchange = 6,
+    /// There is already a board with this number.
+    BoardTaken = 7,
 }
 
 #[contracttype]
 enum DataKey {
-    /// Number of boards opened.
-    Count,
     /// Current round of a board.
     Round(u32),
     /// Bookings of a board at one round. Kept, so an exchange can be checked
@@ -75,8 +75,21 @@ pub struct ThreeSeats;
 #[contractimpl]
 impl ThreeSeats {
     /// Opens a board of synthetic bookings: group `i` holds `slots[i]` and
-    /// approves exchanges with `holders[i]`. Returns the board number.
-    pub fn open(env: Env, groups: Vec<String>, slots: Vec<String>, holders: Vec<Address>) -> u32 {
+    /// approves exchanges with `holders[i]`.
+    ///
+    /// The caller chooses the board number. A shared counter would make two
+    /// people booking at the same moment collide, because a transaction has to
+    /// declare what it writes before it runs.
+    pub fn open(
+        env: Env,
+        board: u32,
+        groups: Vec<String>,
+        slots: Vec<String>,
+        holders: Vec<Address>,
+    ) {
+        if env.storage().persistent().has(&DataKey::Round(board)) {
+            panic_with_error!(&env, Error::BoardTaken);
+        }
         if groups.len() != SEATS || slots.len() != SEATS || holders.len() != SEATS {
             panic_with_error!(&env, Error::NeedThree);
         }
@@ -103,11 +116,8 @@ impl ThreeSeats {
             bookings.push_back(booking);
         }
 
-        let board: u32 = env.storage().instance().get(&DataKey::Count).unwrap_or(0) + 1;
-        env.storage().instance().set(&DataKey::Count, &board);
         keep_contract_alive(&env);
         save(&env, board, 0, &bookings);
-        board
     }
 
     /// Exchanges all three bookings at once: group `i` gives up its slot and

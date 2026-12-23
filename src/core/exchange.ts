@@ -3,7 +3,6 @@ import {
   Address,
   nativeToScVal,
   Operation,
-  scValToNative,
   xdr,
   type Keypair,
   type Transaction,
@@ -14,25 +13,31 @@ import type { Chain, Sent } from "./chain.ts";
 const strings = (values: string[]) =>
   xdr.ScVal.scvVec(values.map((value) => nativeToScVal(value, { type: "string" })));
 
+/** A random board number, so simultaneous bookings do not collide. */
+export const newBoardNumber = () =>
+  100_000 + (crypto.getRandomValues(new Uint32Array(1))[0]! % 900_000);
+
 export async function openBoard(
   chain: Chain,
   contractId: string,
   feePayer: Keypair,
   bookings: Booking[],
 ): Promise<Sent & { board: number }> {
+  const board = newBoardNumber();
   const sent = await chain.send(
     feePayer,
     Operation.invokeContractFunction({
       contract: contractId,
       function: "open",
       args: [
+        nativeToScVal(board, { type: "u32" }),
         strings(bookings.map((b) => b.group)),
         strings(bookings.map((b) => b.slot)),
         xdr.ScVal.scvVec(bookings.map((b) => Address.fromString(b.holder).toScVal())),
       ],
     }),
   );
-  return { ...sent, board: Number(scValToNative(sent.returnValue!)) };
+  return { ...sent, board };
 }
 
 export interface SwapRequest {

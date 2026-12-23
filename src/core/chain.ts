@@ -83,22 +83,38 @@ export class Chain {
     return { fee: BASE_FEE, networkPassphrase: this.network.networkPassphrase };
   }
 
-  /** Simulates one operation and returns it ready to sign. */
+  /**
+   * Simulates one operation and returns it ready to sign. Authorizations
+   * attached to the operation are enforced, never assumed, when `authMode` is
+   * "enforce"; simulation then refuses exactly what the ledger would.
+   */
   async prepare(
     source: string,
     operation: xdr.Operation,
     sorobanData?: xdr.SorobanTransactionData,
+    authMode?: rpc.Api.SimulationAuthMode,
   ): Promise<Transaction> {
     const account = await this.server.getAccount(source);
     const builder = new TransactionBuilder(account, this.options())
       .addOperation(operation)
       .setTimeout(180);
     if (sorobanData) builder.setSorobanData(sorobanData);
-    return this.server.prepareTransaction(builder.build());
+    const transaction = builder.build();
+    const simulation = await this.server.simulateTransaction(
+      transaction,
+      undefined,
+      authMode,
+    );
+    if (rpc.Api.isSimulationError(simulation)) throw new Error(simulation.error);
+    return rpc.assembleTransaction(transaction, simulation).build();
   }
 
   /** Signs, sends and waits. Throws RejectedError if the ledger refuses it. */
-  async submit(transaction: Transaction, signer: Keypair): Promise<Sent> {
+  async submit(
+    transaction: Transaction,
+    signer: Keypair,
+    onSent?: (hash: string) => void,
+  ): Promise<Sent> {
     transaction.sign(signer);
     const sent = await this.server.sendTransaction(transaction);
     if (sent.status === "ERROR" || sent.status === "TRY_AGAIN_LATER") {
@@ -106,6 +122,7 @@ export class Chain {
         `The network did not accept the transaction (${sent.errorResult?.toXdr("base64") ?? sent.status})`,
       );
     }
+    onSent?.(sent.hash);
     const result = await this.server.pollTransaction(sent.hash, { attempts: 40 });
     if (result.status === "FAILED") throw new RejectedError(sent.hash);
     if (result.status !== "SUCCESS") {

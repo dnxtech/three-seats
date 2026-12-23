@@ -63,9 +63,12 @@ export async function prepareSwap(
   feePayer: Keypair,
   request: SwapRequest,
 ): Promise<Transaction> {
-  // With no approvals attached, simulation would assume them; never allow that.
-  if (request.approvals.length === 0) {
-    throw new Error("Missing approval: no holder has approved this exchange");
-  }
-  return chain.prepare(feePayer.publicKey(), swapOperation(contractId, request));
+  // "enforce" matters: by default, with no approvals attached, simulation
+  // would assume them.
+  return chain.prepare(
+    feePayer.publicKey(),
+    swapOperation(contractId, request),
+    undefined,
+    "enforce",
+  );
 }

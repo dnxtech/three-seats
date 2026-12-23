@@ -1,0 +1,364 @@
+/* A rehearsal call sheet: cream paper, ink, one colour per group. */
+:root {
+  --paper: #f5f0e3;
+  --card: #fffdf7;
+  --ink: #1f1b16;
+  --faint: #6d655a;
+  --rule: #d9d0bb;
+  --accent: #1f1b16;
+  --stamp: #1d6b45;
+  --refused: #a62d17;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  border-bottom: 3px double var(--ink);
+}
+
+nav .brand {
+  margin-right: auto;
+  font: 700 1.35rem var(--serif);
+  text-decoration: none;
+}
+
+.net {
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+legend,
+summary {
+  font-family: var(--serif);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.intro p {
+  max-width: 40rem;
+}
+
+.fine,
+.holder {
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+code,
+textarea,
+.hash,
+.holder {
+  font-family: var(--mono);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+}
+
+button,
+.download {
+  cursor: pointer;
+  padding: 0.5rem 0.9rem;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  text-decoration: none;
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--paper);
+  font: 700 1.05rem var(--serif);
+  padding: 0.7rem 1.4rem;
+}
+
+button.quiet {
+  border-color: var(--rule);
+  font-size: 0.9rem;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 3px solid #e0a100;
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  padding: 0.45rem 0.6rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+textarea {
+  width: 100%;
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--faint);
+}
+
+.card {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  padding: 0.75rem 0 0;
+}
+
+.inline,
+.actions,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.inline input[aria-label="Transaction hash"] {
+  flex: 1;
+  min-width: 14rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.seat-keys {
+  padding: 0;
+  list-style: none;
+}
+
+.seat-keys li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.4rem 0;
+}
+
+.board-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.timetable {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timetable li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  align-items: stretch;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--ink);
+}
+
+.slot {
+  font: 700 1.5rem var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.ticket {
+  --group: #c2412b;
+  position: relative;
+  padding: 0.7rem 1rem 0.8rem 1.25rem;
+  margin-bottom: 0.25rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 0.6rem solid var(--group);
+  border-radius: 4px;
+}
+
+.group-1 {
+  --group: #2b55a6;
+}
+
+.group-2 {
+  --group: #b07d0c;
+}
+
+.ticket h3 {
+  margin: 0;
+  padding-right: 7rem;
+  color: var(--group);
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+
+.ticket p {
+  margin: 0.15rem 0;
+}
+
+.ticket .actions {
+  margin-top: 0.4rem;
+}
+
+.ticket details summary {
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.stamp,
+.waiting {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.stamp {
+  padding: 0.1rem 0.6rem;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 3px;
+  font: 700 1rem var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(-6deg);
+}
+
+.waiting {
+  color: var(--faint);
+}
+
+.controls {
+  align-items: center;
+  border-top: 3px double var(--ink);
+  padding-top: 1rem;
+}
+
+.count {
+  margin: 0 auto 0 0;
+  font: 700 1.1rem var(--serif);
+}
+
+.status {
+  min-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.status[data-kind="refused"] {
+  color: var(--refused);
+}
+
+.status[data-kind="done"] {
+  color: var(--stamp);
+}
+
+.proof {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.proof h2 {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hash {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 34rem) {
+  .timetable li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .ticket h3 {
+    padding-right: 0;
+  }
+
+  .stamp,
+  .waiting {
+    position: static;
+    display: inline-block;
+  }
+}

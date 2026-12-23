@@ -93,10 +93,11 @@ export const contractHolders = (auth: xdr.SorobanAuthorizationEntry[]) =>
     .map((entry) => readApproval(entry).holder)
     .filter((holder) => StrKey.isValidContract(holder));
 
-async function checkSignature(
+/** Checks that the holder itself signed the entry. Returns how. */
+export async function checkSignature(
   entry: xdr.SorobanAuthorizationEntry,
   holder: string,
-  evidence: Evidence,
+  evidence: Pick<Evidence, "deployment" | "passkeys">,
 ): Promise<"key" | "passkey"> {
   const { networkPassphrase, passkeyWasmHash } = evidence.deployment;
   const payload = approvalPayload(entry, networkPassphrase);
@@ -211,7 +212,12 @@ async function fetchTransaction(
   if (!/^[0-9a-f]{64}$/.test(hash)) {
     throw new Error("A transaction hash is 64 hexadecimal characters");
   }
-  const response = await fetch(`${horizonUrl}/transactions/${hash}`);
+  let response = await fetch(`${horizonUrl}/transactions/${hash}`);
+  // Horizon can lag the ledger by a few seconds.
+  for (let tries = 0; response.status === 404 && tries < 5; tries++) {
+    await new Promise((done) => setTimeout(done, 2000));
+    response = await fetch(`${horizonUrl}/transactions/${hash}`);
+  }
   if (response.status === 404) {
     throw new Error("Horizon has no such transaction on Testnet");
   }
@@ -219,7 +225,7 @@ async function fetchTransaction(
   return (await response.json()) as HorizonTransaction;
 }
 
-async function fetchPasskey(chain: Chain, id: string): Promise<PasskeyAccount> {
+export async function fetchPasskey(chain: Chain, id: string): Promise<PasskeyAccount> {
   const instance = await chain.server.getContractInstance(id);
   if (instance.executable.type !== "contractExecutableWasm") {
     fail(`${id} is not an ordinary contract account`);

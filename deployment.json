@@ -1,0 +1,22 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "deployedAt": "2026-12-23T20:43:35.189Z",
+  "contractId": "CA52DCF6LZM5P3HYUGH6T4CBSVB5FZHSRJDOMHRK5Q3BYP7KWYDG2GXS",
+  "contractWasmHash": "d101f9930964cb2eae5da74bbf3d575a22ad7bde8ce06d2bd1b81e0e36a76a36",
+  "passkeyWasmHash": "b2bfc9e085c0b4b2f49d734206b06a4e9e093fed7f266c12b30211303b903459",
+  "uploadTx": "59c38ea0619765852146b766fd23a98634b1c1048ef09b03950d888777c533fe",
+  "createTx": "12aea30eb073d2fc5e0977e6226bc49dff9e07f0a15b3675a638aff7b78b14f7",
+  "passkeyUploadTx": "06c80415a26abf325095572589e341408d881907e4db5893f4c8b7a71b80bbca",
+  "extendTtlTx": "59f50dec3e9771b627a03d7e46c960ef9cef62f25522109c05777d01f1ce0818",
+  "liveUntilLedger": 8480591,
+  "proof": {
+    "board": 1,
+    "openTx": "edc439e2a31d39c2378b4722754938f876ad8749a3241f3fec57eb7aa0a06636",
+    "missingApprovalTx": "00ebd49d79a3258888dfcd953be1ab9a31671fab6416e903c88d2838299d8270",
+    "wrongSlotTx": "ff517db36adc1f9a10e3e5911c94f3bd0324bd18d54c2385ea20090d133c550f",
+    "swapTx": "b605fb677a8f1d183dab261bcbcfbb932a24a93ccd519017c443904607ace0b0"
+  }
+}

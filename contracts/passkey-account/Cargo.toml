@@ -1,0 +1,18 @@
+[package]
+name = "passkey-account"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive"] }
+serde-json-core = { version = "0.6", default-features = false }
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+p256 = { version = "0.13", features = ["ecdsa"] }
+soroban-sdk = { workspace = true, features = ["testutils"] }

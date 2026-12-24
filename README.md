@@ -1,4 +1,8 @@
-**[▶ Download the demo video (2:57, narrated, MP4)](docs/demo.mp4?raw=true)**
+**Demo video (2:57, narrated)**
+
+https://github.com/user-attachments/assets/b0111017-85c4-47ce-827b-52cec1b8b6b2
+
+[Download the MP4](docs/demo.mp4?raw=true)
 
 # Three Seats
 
